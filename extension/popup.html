@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Guard</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0d12;
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.62);
+        --line: rgba(255, 255, 255, 0.1);
+        --accent: #6ee7ff;
+      }
+      body {
+        width: 300px;
+        margin: 0;
+        padding: 14px 14px 12px;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+          Arial;
+        background: radial-gradient(600px 240px at 20% 0%, #152042 0%, var(--bg) 55%), var(--bg);
+        color: var(--text);
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 15px;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+      .pill {
+        display: inline-flex;
+        margin-top: 10px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .pill--on {
+        border-color: rgba(110, 231, 255, 0.35);
+        color: rgba(231, 255, 255, 0.9);
+      }
+      .mono {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.55);
+        word-break: break-all;
+      }
+      .note {
+        margin-top: 10px;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.45);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Focus Guard</h1>
+    <p id="statusLine">Checking session…</p>
+    <span class="pill" id="pill">—</span>
+    <div class="mono" id="detail"></div>
+    <p class="note">
+      There is no stop control here by design. Sessions end automatically when the timer
+      completes.
+    </p>
+    <script src="popup.js"></script>
+  </body>
+</html>

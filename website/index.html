@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Guard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <div class="brand__text">
+          <div class="brand__name">Focus Guard</div>
+          <div class="brand__tag">Session dashboard</div>
+        </div>
+      </div>
+      <div class="topbar__right">
+        <span class="status" id="extStatus" data-state="unknown">Extension: checking…</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel" id="setupPanel">
+        <div class="panel__head">
+          <h1>Design a calm boundary</h1>
+          <p class="lede">
+            Pair this page with the Focus Guard extension. The extension enforces blocks using
+            <span class="mono">endTime</span> in storage — not this UI — so restarts cannot quietly
+            disable protection.
+          </p>
+        </div>
+
+        <div class="grid">
+          <label class="field">
+            <span class="field__label">Extension ID (from chrome://extensions)</span>
+            <input
+              id="extensionIdInput"
+              class="input"
+              type="text"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="e.g.abcdefghijklmnopqrstuvwxyz12"
+            />
+            <span class="field__help">Saved locally in your browser for convenience.</span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Sites to block (comma-separated domains)</span>
+            <textarea
+              id="sitesInput"
+              class="input input--tall"
+              spellcheck="false"
+              rows="5"
+            ></textarea>
+            <span class="field__help">Examples: instagram.com, x.com, reddit.com, youtube.com</span>
+          </label>
+
+          <div class="row">
+            <label class="field field--grow">
+              <span class="field__label">Duration (minutes)</span>
+              <input id="durationInput" class="input" type="number" min="5" max="480" value="25" />
+            </label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn--primary" id="startBtn">Start focus</button>
+          <a
+            class="btn btn--ghost"
+            id="installBtn"
+            href="https://chromewebstore.google.com/detail/PLACEHOLDER/focus-guard"
+            target="_blank"
+            rel="noreferrer"
+            >Install extension</a
+          >
+        </div>
+
+        <p class="footnote" id="extWarning" hidden>
+          The extension was not detected. Load the unpacked build and paste its ID above, then
+          refresh this page.
+        </p>
+      </section>
+
+      <section class="panel panel--active" id="activePanel" hidden>
+        <div class="panel__head">
+          <h1>Focus is active</h1>
+          <p class="lede">
+            There is no manual stop control. When the countdown reaches zero, blocking turns off
+            automatically everywhere this profile syncs.
+          </p>
+        </div>
+
+        <div class="timer" aria-live="polite">
+          <div class="timer__label">Remaining</div>
+          <div class="timer__value" id="countdown">0:00</div>
+          <div class="timer__sub" id="endsAt"></div>
+        </div>
+
+        <div class="chips" id="siteChips"></div>
+
+        <p class="footnote">
+          If you close this tab, the extension still enforces until
+          <span class="mono">endTime</span> passes.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="footer__muted">Local-only dashboard · no accounts · no telemetry</span>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

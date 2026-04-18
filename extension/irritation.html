@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Guard</title>
+    <link rel="stylesheet" href="irritation.css" />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+    <main class="card" role="main">
+      <header class="card__header">
+        <div class="badge" id="badgeState">Focus protection</div>
+        <h1 id="title">Stay with your intention</h1>
+        <p class="lede" id="subtitle">
+          This destination is paused while your focus session is active.
+        </p>
+      </header>
+
+      <section class="panel" id="challengePanel" hidden>
+        <p class="question" id="questionText"></p>
+        <p class="hint" id="hintText"></p>
+        <div class="delay" id="delayRow" hidden>
+          <span class="delay__label">Cooldown</span>
+          <span class="delay__value" id="delayValue">0s</span>
+        </div>
+        <label class="field">
+          <span class="field__label">Your response</span>
+          <textarea
+            id="answerInput"
+            rows="3"
+            autocomplete="off"
+            spellcheck="true"
+            placeholder="Type a thoughtful answer…"
+          ></textarea>
+        </label>
+        <p class="error" id="errorText" role="alert" aria-live="polite"></p>
+        <button type="button" class="btn btn--primary" id="submitBtn" disabled>
+          Continue
+        </button>
+      </section>
+
+      <section class="panel panel--success" id="successPanel" hidden>
+        <p class="success__title">Session still active</p>
+        <p class="success__body">
+          Completing this step does not unlock blocked sites. It only confirms you
+          are present. Return to neutral work surfaces and let the timer finish.
+        </p>
+        <p class="timer" id="remainingText"></p>
+        <button type="button" class="btn btn--ghost" id="goDashboardBtn">
+          Open focus dashboard
+        </button>
+      </section>
+
+      <footer class="footer">
+        <span class="mono" id="targetHost"></span>
+      </footer>
+    </main>
+    <script src="irritation.js" defer></script>
+  </body>
+</html>
